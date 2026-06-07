@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        .profile-card h3 { margin-top: 0; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .info-item {
+            font-size: 0.9rem;
+        }
+        .info-item strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">Employee Portal</div>
+        <div>
+            <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-card" id="profile-card">
+            <h3>Profile</h3>
+            <div class="loader"></div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <!-- Attendance Section -->
+            <div class="card">
+                <h3>Attendance</h3>
+                <button onclick="markAttendance()" class="btn btn-primary mb-4" id="btn-mark-attendance">Mark Present (Today)</button>
+                <div style="max-height: 250px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--surface-border);">
+                                <th style="padding: 0.5rem 0;">Date</th>
+                                <th style="padding: 0.5rem 0;">Time</th>
+                                <th style="padding: 0.5rem 0;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-tbody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leave Section -->
+            <div class="card">
+                <h3>Apply for Leave</h3>
+                <form id="leave-form" onsubmit="handleLeave(event)">
+                    <div class="form-group">
+                        <label>Leave Type</label>
+                        <select id="leave-type" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--surface-border); background: var(--surface); color: var(--text);">
+                            <option value="Sick">Sick Leave</option>
+                            <option value="Casual">Casual Leave</option>
+                            <option value="Earned">Earned Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason</label>
+                        <input type="text" id="leave-reason" required>
+                    </div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="leave-start" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" id="leave-end" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%" id="btn-apply-leave">Apply Leave</button>
+                </form>
+
+                <h4 class="mt-4">My Leaves</h4>
+                <div style="max-height: 150px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--surface-border);">
+                                <th style="padding: 0.5rem 0;">Type</th>
+                                <th style="padding: 0.5rem 0;">Dates</th>
+                                <th style="padding: 0.5rem 0;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaves-tbody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/employee.js"></script>
+    <script>
+        checkAuth('EMPLOYEE');
+        loadProfile();
+        loadAttendance();
+        loadLeaves();
+    </script>
+</body>
+</html>

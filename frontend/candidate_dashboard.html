@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - AI Recruiter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">Candidate Portal</div>
+        <div>
+            <a href="candidate_dashboard.html" class="btn btn-outline" style="margin-right: 1rem;">Open Jobs</a>
+            <a href="candidate_interview.html" class="btn btn-primary" style="margin-right: 1rem;">My Interviews</a>
+            <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="candidate-profile" class="card mb-4" style="background: rgba(0,0,0,0.2);">
+            <h3 id="candidate-name">Welcome!</h3>
+            <p id="candidate-email" style="color: var(--text-secondary); margin: 0;"></p>
+        </div>
+
+        <div id="hire-banner" class="hidden" style="background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; text-align: center;">
+            <h3 style="color: #22c55e; margin-top: 0;">🎉 Congratulations! You have been Hired!</h3>
+            <p style="margin-bottom: 0.5rem;">Your joining date is scheduled for: <strong id="candidate-join-date" style="color: white;"></strong></p>
+            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: left; display: inline-block;">
+                <p style="margin-bottom: 0.5rem;"><strong>Your New Employee Credentials:</strong></p>
+                <p style="margin: 0; font-family: monospace;">Email: <span id="emp-email" style="color: #60a5fa;"></span></p>
+                <p style="margin: 0; font-family: monospace;">Password: <span id="emp-password" style="color: #60a5fa;"></span></p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">Use these credentials to log into the Employee portal.</p>
+            </div>
+        </div>
+        <h2 class="mb-4">Available Jobs</h2>
+
+        <div id="open-jobs-container" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+            <div class="text-center" style="grid-column: 1/-1;"><div class="loader"></div> Loading open jobs...</div>
+        </div>
+    </div>
+
+    <!-- Apply Job Modal -->
+    <div id="applyModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 100; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-container" style="width: 100%; max-width: 500px;">
+            <div class="flex-between mb-4">
+                <h3 id="apply-job-title">Apply for Job</h3>
+                <button onclick="document.getElementById('applyModal').classList.add('hidden')" class="btn btn-outline" style="border:none; padding: 0.5rem;">✕</button>
+            </div>
+            <form id="apply-form" onsubmit="handleApply(event)">
+                <input type="hidden" id="apply-job-id">
+                <div class="form-group">
+                    <label>Upload Resume (PDF only)</label>
+                    <input type="file" id="resume-pdf" accept=".pdf" required style="background: rgba(0,0,0,0.2);">
+                    <p style="font-size: 0.75rem; margin-top: 0.5rem;">Our AI will automatically scan your resume to determine your match score.</p>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%" id="btn-apply">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/candidate.js?v=3"></script>
+    <script>
+        checkAuth('CANDIDATE');
+        loadCandidateProfile();
+        loadOpenJobs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interviews - AI Recruiter</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── Interview Cards ───────────────────────────────── */
+        .interview-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .interview-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient);
+        }
+        .schedule-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .countdown {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        .countdown.live {
+            color: #22c55e;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* ── Chat UI ───────────────────────────────────────── */
+        #chat-section {
+            display: none;
+            user-select: none; /* Prevent text selection during interview */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 60vh;
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.4);
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .message {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 12px;
+            line-height: 1.5;
+        }
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(99, 102, 241, 0.2);
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .message.user {
+            align-self: flex-end;
+            background: var(--surface);
+            border-bottom-right-radius: 2px;
+            border: 1px solid var(--surface-border);
+        }
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.8);
+            border-top: 1px solid var(--surface-border);
+        }
+        .chat-input input {
+            flex: 1;
+            margin-right: 1rem;
+        }
+        .step-indicator {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body oncopy="return false" oncut="return false">
+    <nav>
+        <div class="nav-brand">Candidate Portal</div>
+        <div>
+            <a href="candidate_dashboard.html" class="btn btn-outline" style="margin-right: 1rem; border: none;">Open Jobs</a>
+            <a href="candidate_interview.html" class="btn btn-primary" style="margin-right: 1rem;">My Interviews</a>
+            <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ── Interviews List ── -->
+        <div id="interviews-section">
+            <h2 class="mb-4">My Scheduled Interviews</h2>
+            <div id="interviews-container" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                <div class="text-center" style="grid-column: 1/-1;"><div class="loader"></div> Loading interviews...</div>
+            </div>
+        </div>
+
+        <!-- ── Chat UI ── -->
+        <div id="chat-section">
+            <div class="flex-between mb-4">
+                <div>
+                    <h2 id="chat-job-title">AI Interview</h2>
+                    <p id="chat-subtitle" style="color: var(--text-secondary); margin: 0;"></p>
+                </div>
+                <button onclick="exitChat()" class="btn btn-outline" style="padding: 0.5rem 1rem;">← Back</button>
+            </div>
+
+            <div class="chat-container glass-container" style="padding: 0;">
+                <div class="chat-messages" id="chat-messages"></div>
+                <form class="chat-input" id="chat-form" onsubmit="sendAnswer(event)">
+                    <input type="text" id="chat-input-text" placeholder="Type your answer here..." required autocomplete="off" onpaste="return false;" ondrop="return false;">
+                    <button type="submit" class="btn btn-primary" id="btn-send">Send</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js?v=2"></script>
+    <script src="js/interview.js?v=2"></script>
+    <script>
+        checkAuth('CANDIDATE');
+        loadMyInterviews();
+    </script>
+</body>
+</html>

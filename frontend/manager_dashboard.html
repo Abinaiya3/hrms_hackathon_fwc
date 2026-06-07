@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">Manager Dashboard</div>
+        <div>
+            <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">Team Overview</h2>
+        
+        <div class="grid" style="grid-template-columns: 1fr 1.5fr;">
+            <!-- Attendance Monitoring -->
+            <div class="card">
+                <h3>Attendance Monitoring</h3>
+                <div style="max-height: 400px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--surface-border);">
+                                <th style="padding: 0.5rem 0;">Employee ID</th>
+                                <th style="padding: 0.5rem 0;">Date</th>
+                                <th style="padding: 0.5rem 0;">Time</th>
+                                <th style="padding: 0.5rem 0;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-tbody">
+                            <tr><td colspan="4" class="text-center"><div class="loader"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leave Approval -->
+            <div class="card">
+                <h3>Leave Approvals</h3>
+                <div style="max-height: 400px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--surface-border);">
+                                <th style="padding: 0.5rem 0;">Employee</th>
+                                <th style="padding: 0.5rem 0;">Reason</th>
+                                <th style="padding: 0.5rem 0;">Dates</th>
+                                <th style="padding: 0.5rem 0;">Status</th>
+                                <th style="padding: 0.5rem 0;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaves-tbody">
+                            <tr><td colspan="5" class="text-center"><div class="loader"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/manager.js"></script>
+    <script>
+        checkAuth('MANAGER');
+        loadAttendance();
+        loadLeaves();
+    </script>
+</body>
+</html>

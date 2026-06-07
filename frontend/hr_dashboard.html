@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard - AI Recruiter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">HR Dashboard</div>
+        <div>
+            <a href="hr_dashboard.html" class="btn btn-outline" style="margin-right: 1rem; border: none;">Jobs</a>
+            <a href="hr_applications.html" class="btn btn-outline" style="margin-right: 1rem;">Review Applications</a>
+            <button onclick="logout()" class="btn btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flex-between mb-4">
+            <h2>Manage Jobs</h2>
+            <button onclick="document.getElementById('jobModal').classList.remove('hidden')" class="btn btn-primary">+ Create New Job</button>
+        </div>
+
+        <div id="jobs-container" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+            <div class="text-center" style="grid-column: 1/-1;"><div class="loader"></div> Loading jobs...</div>
+        </div>
+    </div>
+
+    <!-- Create Job Modal -->
+    <div id="jobModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 100; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-container" style="width: 100%; max-width: 500px;">
+            <div class="flex-between mb-4">
+                <h3>Create New Job</h3>
+                <button onclick="document.getElementById('jobModal').classList.add('hidden')" class="btn btn-outline" style="border:none; padding: 0.5rem;">✕</button>
+            </div>
+            <form id="create-job-form" onsubmit="handleCreateJob(event)">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="job-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Description (PDF only)</label>
+                    <input type="file" id="job-pdf" accept=".pdf" required style="background: rgba(0,0,0,0.2);">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%" id="btn-create">Create & Extract AI Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/hr.js"></script>
+    <script>
+        checkAuth('HR');
+        loadJobs();
+    </script>
+</body>
+</html>
